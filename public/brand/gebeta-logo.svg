@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" fill="none" role="img" aria-label="GEBETA - Ethiopian Gaming &amp; Esports Network">
+  <rect width="360" height="110" rx="14" fill="#090A0D"/>
+  <!-- Ethiopian tri-color accent bar -->
+  <rect x="20" y="92" width="106" height="3" rx="1.5" fill="#078930"/>
+  <rect x="128" y="92" width="104" height="3" rx="1.5" fill="#FCDD09"/>
+  <rect x="234" y="92" width="106" height="3" rx="1.5" fill="#DA121A"/>
+  <!-- Emblem Shield + Crown + Controller -->
+  <g transform="translate(22, 16)">
+    <!-- Crown -->
+    <path d="M22 14L27 4L36 12L45 4L50 14H22Z" fill="#D4AF37" stroke="#F0D372" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- Community gathering ring -->
+    <circle cx="36" cy="46" r="28" stroke="#D4AF37" stroke-width="2" stroke-dasharray="4 3" opacity="0.8"/>
+    <circle cx="36" cy="46" r="23" fill="#13151B" stroke="#D4AF37" stroke-width="2"/>
+    <!-- Gaming Controller -->
+    <path d="M22 41C20 41 18 44 17.5 49C17 53 19 56 22 55C24.5 54 26 51 28 51H44C46 51 47.5 54 50 55C53 56 55 53 54.5 49C54 44 52 41 50 41H22Z" fill="#D4AF37"/>
+    <!-- D-pad -->
+    <path d="M24 46H28M26 44V48" stroke="#090A0D" stroke-width="2" stroke-linecap="round"/>
+    <!-- Action buttons in Ethiopian colors -->
+    <circle cx="44" cy="44.5" r="1.7" fill="#078930"/>
+    <circle cx="47.5" cy="46.5" r="1.7" fill="#FCDD09"/>
+    <circle cx="44" cy="48.5" r="1.7" fill="#DA121A"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="108" y="54" fill="#F0D372" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" letter-spacing="4">GEBETA</text>
+  <text x="110" y="76" fill="#9CA3AF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="2.5">ገበታ • PLAY. CONNECT. GROW.</text>
+</svg>

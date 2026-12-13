@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="GEBETA Icon">
+  <rect width="64" height="64" rx="14" fill="#090A0D"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" stroke="#D4AF37" stroke-width="2"/>
+  <path d="M21 17L25 10L32 16L39 10L43 17H21Z" fill="#D4AF37"/>
+  <path d="M18 28C16 28 14 31 13.5 37C13 42 15 45 18 44C20.5 43 22 40 24.5 40H39.5C42 40 43.5 43 46 44C49 45 51 42 50.5 37C50 31 48 28 46 28H18Z" fill="#D4AF37"/>
+  <path d="M20 34H25M22.5 31.5V36.5" stroke="#090A0D" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="40" cy="32" r="2" fill="#078930"/>
+  <circle cx="44" cy="34.5" r="2" fill="#FCDD09"/>
+  <circle cx="40" cy="37" r="2" fill="#DA121A"/>
+  <rect x="14" y="53" width="12" height="2.5" rx="1.2" fill="#078930"/>
+  <rect x="26" y="53" width="12" height="2.5" rx="1.2" fill="#FCDD09"/>
+  <rect x="38" y="53" width="12" height="2.5" rx="1.2" fill="#DA121A"/>
+</svg>
