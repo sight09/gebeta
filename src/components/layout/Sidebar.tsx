@@ -53,6 +53,7 @@ export function Sidebar({ profile, unreadNotifications = 0 }: SidebarProps) {
   const dashboardHref = profile
     ? getDashboardPathForRole(profile.role)
     : "/dashboard";
+  const dashboardActive = isLinkActive(dashboardHref);
 
   useEffect(() => {
     if (!showSignOutConfirm) return;
@@ -135,8 +136,8 @@ export function Sidebar({ profile, unreadNotifications = 0 }: SidebarProps) {
           aria-label="Main navigation"
         >
           {!collapsed && (
-            <div className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-gebeta-muted">
-              Ecosystem
+            <div className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-gebeta-muted">
+              Explore
             </div>
           )}
           {NAV_LINKS.map((link) => {
@@ -148,15 +149,15 @@ export function Sidebar({ profile, unreadNotifications = 0 }: SidebarProps) {
                 href={link.href}
                 title={collapsed ? link.label : undefined}
                 className={cn(
-                  "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                  "group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors",
                   collapsed && "justify-center px-2",
                   active
-                    ? "border border-gebeta-gold/40 bg-gebeta-gold/15 text-gebeta-gold-light shadow-sm"
-                    : "border border-transparent text-gray-300 hover:border-gebeta-border/70 hover:bg-gebeta-charcoal/90 hover:text-white"
+                    ? "bg-white/[0.06] text-white"
+                    : "text-gray-400 hover:bg-white/[0.04] hover:text-gray-100"
                 )}
               >
                 {active && !collapsed && (
-                  <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-gebeta-gold" />
+                  <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-gebeta-gold" />
                 )}
                 <Icon
                   className={cn(
@@ -173,19 +174,19 @@ export function Sidebar({ profile, unreadNotifications = 0 }: SidebarProps) {
         </nav>
 
         {/* Bottom Account / Auth Section */}
-        <div className="border-t border-gebeta-border/80 bg-gebeta-charcoal/50 p-3 space-y-2">
+        <div className="space-y-1.5 border-t border-gebeta-border/70 p-3">
           {profile ? (
             <>
               {!collapsed && (
-                <div className="flex items-center gap-2.5 rounded-xl border border-gebeta-border/80 bg-gebeta-black/70 px-3 py-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gebeta-gold/40 bg-gebeta-gold/15 text-xs font-bold text-gebeta-gold-light">
+                <div className="mb-1 flex items-center gap-2.5 rounded-lg bg-white/[0.04] px-2.5 py-2">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gebeta-gold/15 text-xs font-bold text-gebeta-gold-light">
                     {profile.display_name.slice(0, 2).toUpperCase()}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-xs font-semibold text-white">
+                    <div className="truncate text-xs font-semibold text-gray-100">
                       {profile.display_name}
                     </div>
-                    <div className="truncate text-[10px] text-gebeta-gold">
+                    <div className="mt-0.5 truncate text-[10px] text-gebeta-muted">
                       {ROLE_LABELS[profile.role]}
                     </div>
                   </div>
@@ -196,11 +197,11 @@ export function Sidebar({ profile, unreadNotifications = 0 }: SidebarProps) {
                 href="/notifications"
                 title={collapsed ? "Notifications" : undefined}
                 className={cn(
-                  "relative flex items-center gap-3 rounded-xl border border-gebeta-border/80 bg-gebeta-black/60 px-3 py-2 text-xs font-medium text-gray-200 hover:border-gebeta-gold/50 hover:text-white transition-colors",
+                  "relative flex items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-gray-400 transition-colors hover:bg-white/[0.04] hover:text-gray-100",
                   collapsed && "justify-center px-2"
                 )}
               >
-                <Bell className="h-4 w-4 shrink-0 text-gebeta-gold" />
+                <Bell className="h-4 w-4 shrink-0 text-gebeta-muted" />
                 {!collapsed && <span>Notifications</span>}
                 {unreadNotifications > 0 && (
                   <span
@@ -218,11 +219,19 @@ export function Sidebar({ profile, unreadNotifications = 0 }: SidebarProps) {
                 href={dashboardHref}
                 title={collapsed ? "Dashboard" : undefined}
                 className={cn(
-                  "flex items-center gap-3 rounded-xl bg-gebeta-gold px-3 py-2.5 text-xs font-bold text-gebeta-black hover:bg-gebeta-gold-light transition-colors",
-                  collapsed && "justify-center px-2"
+                  "flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors",
+                  collapsed && "justify-center px-2",
+                  dashboardActive
+                    ? "bg-gebeta-gold text-gebeta-black"
+                    : "text-gray-300 hover:bg-white/[0.05] hover:text-white"
                 )}
               >
-                <LayoutDashboard className="h-4 w-4 shrink-0" />
+                <LayoutDashboard
+                  className={cn(
+                    "h-4 w-4 shrink-0",
+                    !dashboardActive && "text-gebeta-muted"
+                  )}
+                />
                 {!collapsed && <span>Dashboard</span>}
               </Link>
 
@@ -231,7 +240,7 @@ export function Sidebar({ profile, unreadNotifications = 0 }: SidebarProps) {
                 onClick={() => setShowSignOutConfirm(true)}
                 title={collapsed ? "Sign Out" : undefined}
                 className={cn(
-                  "flex w-full items-center gap-3 rounded-xl border border-gebeta-border/80 px-3 py-2 text-xs font-medium text-gray-300 hover:border-ethiopia-red/50 hover:bg-ethiopia-red/10 hover:text-red-300 transition-colors",
+                  "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-gray-500 transition-colors hover:bg-ethiopia-red/10 hover:text-red-300",
                   collapsed && "justify-center px-2"
                 )}
               >
@@ -339,13 +348,18 @@ export function Sidebar({ profile, unreadNotifications = 0 }: SidebarProps) {
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium",
+                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors",
                       active
-                        ? "border border-gebeta-gold/40 bg-gebeta-gold/15 text-gebeta-gold-light"
-                        : "text-gray-200 hover:bg-gebeta-charcoal"
+                        ? "bg-white/[0.06] text-white"
+                        : "text-gray-400 hover:bg-white/[0.04] hover:text-gray-100"
                     )}
                   >
-                    <Icon className="h-4 w-4 text-gebeta-gold" />
+                    <Icon
+                      className={cn(
+                        "h-4 w-4",
+                        active ? "text-gebeta-gold" : "text-gebeta-muted"
+                      )}
+                    />
                     <span>{link.label}</span>
                   </Link>
                 );

@@ -24,7 +24,7 @@ export function DemoModeBanner() {
         <div className="flex items-center gap-2">
           <FlaskConical className="h-3.5 w-3.5 shrink-0 text-gebeta-gold" />
           <span>
-            <strong>Local Demo Mode (Development Only)</strong> — Using sample `[DEMO]`
+            <strong>Local Preview Mode (Development Only)</strong> — Using sample
             records &amp; mock login. Disabled automatically in production builds.
           </span>
         </div>
@@ -35,7 +35,7 @@ export function DemoModeBanner() {
           className="inline-flex items-center gap-1 rounded border border-gebeta-gold/40 bg-gebeta-black/60 px-2.5 py-0.5 text-[11px] font-medium text-gebeta-gold-light hover:bg-gebeta-black"
         >
           <RotateCcw className="h-3 w-3" />
-          <span>{resetting ? "Resetting..." : "Reset Demo Data"}</span>
+          <span>{resetting ? "Resetting..." : "Reset Sample Data"}</span>
         </button>
       </div>
     </div>

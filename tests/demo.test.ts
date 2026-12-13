@@ -25,12 +25,13 @@ describe("Local Demo Mode Guard & Store", () => {
     expect(isDemoModeEnabled()).toBe(false);
   });
 
-  it("initializes demo profiles for all 5 roles and sample [DEMO] records", () => {
+  it("initializes all 5 demo profiles and sample records without demo labels", () => {
     const store = resetDemoStore();
     expect(store.profiles).toHaveLength(5);
     expect(store.profiles.map((p) => p.id)).toContain(DEMO_USER_IDS.gamer);
     expect(store.profiles.map((p) => p.id)).toContain(DEMO_USER_IDS.admin);
-    expect(store.zones.every((z) => z.name.includes("[DEMO]"))).toBe(true);
+    expect(store.zones).toHaveLength(3);
+    expect(JSON.stringify(store).toLowerCase()).not.toContain("demo");
     expect(store.bookings.length).toBeGreaterThanOrEqual(1);
   });
 });

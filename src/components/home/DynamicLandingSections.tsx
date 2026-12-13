@@ -2,13 +2,11 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   Calendar,
   Code2,
   MapPin,
-  Search,
   Trophy,
   Users,
 } from "lucide-react";
@@ -20,39 +18,6 @@ import type {
   GamingZone,
   Tournament,
 } from "@/types/database";
-
-export function HeroQuickSearch() {
-  const router = useRouter();
-  const [query, setQuery] = useState("");
-
-  function handleSearch(e: React.FormEvent) {
-    e.preventDefault();
-    const trimmed = query.trim();
-    router.push(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : "/zones");
-  }
-
-  return (
-    <form
-      onSubmit={handleSearch}
-      className="flex w-full max-w-xl items-center gap-2 rounded-2xl border border-gebeta-gold/30 bg-gebeta-black/75 p-1.5 backdrop-blur-md shadow-xl transition-colors focus-within:border-gebeta-gold/70"
-    >
-      <Search className="ml-3 h-4 w-4 shrink-0 text-gebeta-gold" />
-      <input
-        type="text"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search zones, Tekken 8, EA FC 25, or Addis Ababa..."
-        className="w-full bg-transparent px-2 py-2 text-sm text-white placeholder-gray-400 focus:outline-none"
-      />
-      <button
-        type="submit"
-        className="shrink-0 rounded-xl bg-gebeta-gold px-4 py-2 text-xs font-bold text-gebeta-black hover:bg-gebeta-gold-light transition-colors"
-      >
-        Search
-      </button>
-    </form>
-  );
-}
 
 type HubTab = "zones" | "tournaments" | "communities" | "games";
 

@@ -7,7 +7,6 @@ import { readDemoStore } from "@/lib/demo/store";
 import { getCurrentUserContext } from "@/lib/auth/rbac";
 import { getDashboardPathForRole } from "@/lib/auth/roles";
 import {
-  HeroQuickSearch,
   InteractiveDiscoveryHub,
   InteractiveRoleBar,
 } from "@/components/home/DynamicLandingSections";
@@ -105,10 +104,10 @@ export default async function HomePage() {
           <img
             src="/brand/gebeta-hero-bg.jpg"
             alt=""
-            className="h-full w-full object-cover object-center opacity-85"
+            className="h-full w-full object-cover object-center opacity-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-gebeta-black/90 via-gebeta-black/60 to-gebeta-black/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-gebeta-black via-transparent to-gebeta-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-gebeta-black/80 via-gebeta-black/50 to-gebeta-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-gebeta-black/90 via-transparent to-gebeta-black/30" />
         </div>
 
         <div className="relative mx-auto flex min-h-[76vh] max-w-7xl flex-col justify-center px-4 py-20 sm:px-6 lg:px-8">
@@ -126,8 +125,6 @@ export default async function HomePage() {
               Discover verified gaming zones, compete in esports, join local
               communities, and explore Ethiopian-made games.
             </p>
-
-            <HeroQuickSearch />
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
