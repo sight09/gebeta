@@ -280,4 +280,6 @@ BEGIN
         AND (storage.foldername(name))[1] = auth.uid()::text
       );
   END IF;
+EXCEPTION WHEN insufficient_privilege THEN
+  RAISE NOTICE 'Skipping storage.objects policies (configure in Supabase Storage UI if needed).';
 END $$;
