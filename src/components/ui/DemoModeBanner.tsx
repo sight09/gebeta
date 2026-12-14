@@ -24,8 +24,9 @@ export function DemoModeBanner() {
         <div className="flex items-center gap-2">
           <FlaskConical className="h-3.5 w-3.5 shrink-0 text-gebeta-gold" />
           <span>
-            <strong>Local Preview Mode (Development Only)</strong> — Using sample
-            records &amp; mock login. Disabled automatically in production builds.
+            <strong>Demo Mode</strong> — Showing sample records &amp; quick-login.
+            Set <code className="text-gebeta-gold">GEBETA_DEMO_MODE=false</code> to
+            switch to live Supabase only.
           </span>
         </div>
         <button

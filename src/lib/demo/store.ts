@@ -57,6 +57,10 @@ export const DEMO_USER_IDS: Record<UserRole, string> = {
 
 const STORE_FILE_PATH = path.join(os.tmpdir(), "gebeta-demo-store-v1.json");
 
+const globalForDemo = globalThis as unknown as {
+  __gebetaDemoStore?: DemoStoreData;
+};
+
 function createInitialDemoData(): DemoStoreData {
   const now = new Date().toISOString();
   const nextWeek = new Date(Date.now() + 7 * 86400_000).toISOString();
@@ -559,10 +563,15 @@ function createInitialDemoData(): DemoStoreData {
 }
 
 export function readDemoStore(): DemoStoreData {
+  if (globalForDemo.__gebetaDemoStore) {
+    return globalForDemo.__gebetaDemoStore;
+  }
   try {
     if (fs.existsSync(STORE_FILE_PATH)) {
       const raw = fs.readFileSync(STORE_FILE_PATH, "utf8");
-      return JSON.parse(raw) as DemoStoreData;
+      const parsed = JSON.parse(raw) as DemoStoreData;
+      globalForDemo.__gebetaDemoStore = parsed;
+      return parsed;
     }
   } catch {
     // Fall back to fresh initial store if unreadable
@@ -573,7 +582,12 @@ export function readDemoStore(): DemoStoreData {
 }
 
 export function writeDemoStore(data: DemoStoreData): void {
-  fs.writeFileSync(STORE_FILE_PATH, JSON.stringify(data, null, 2), "utf8");
+  globalForDemo.__gebetaDemoStore = data;
+  try {
+    fs.writeFileSync(STORE_FILE_PATH, JSON.stringify(data, null, 2), "utf8");
+  } catch {
+    // Ignore filesystem errors on read-only serverless environments; globalForDemo holds state
+  }
 }
 
 export function resetDemoStore(): DemoStoreData {

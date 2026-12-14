@@ -105,7 +105,7 @@ export function LoginForm({ demoMode }: { demoMode: boolean }) {
         <div className="mb-6 rounded-2xl border border-gebeta-gold/40 bg-gebeta-charcoal p-5 space-y-3">
           <div className="flex items-center gap-2 text-xs font-semibold text-gebeta-gold-light">
             <FlaskConical className="h-4 w-4 text-gebeta-gold" />
-            <span>Local Demo Quick-Login (Dev Only)</span>
+            <span>Demo Quick-Login (Sample Roles)</span>
           </div>
           <div className="grid gap-2">
             {DEMO_ROLES.map((item) => (
